@@ -9,6 +9,8 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { ShopProvider } from "@/store/shop";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -72,11 +74,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Mangoé — Premium mangoes, delivered fresh" },
+      { name: "description", content: "India's finest hand-picked mangoes — Alphonso, Kesar, Dasheri and more. Naturally ripened, delivered overnight." },
+      { name: "author", content: "Mangoé" },
+      { property: "og:title", content: "Mangoé — Premium mangoes, delivered fresh" },
+      { property: "og:description", content: "India's finest hand-picked mangoes, delivered overnight." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
@@ -113,7 +115,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <ShopProvider>
+        <Outlet />
+        <Toaster position="top-center" />
+      </ShopProvider>
     </QueryClientProvider>
   );
 }
