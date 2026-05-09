@@ -75,10 +75,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Mangoé — Premium mangoes, delivered fresh" },
-      { name: "description", content: "India's finest hand-picked mangoes — Alphonso, Kesar, Dasheri and more. Naturally ripened, delivered overnight." },
+      {
+        name: "description",
+        content:
+          "India's finest hand-picked mangoes — Alphonso, Kesar, Dasheri and more. Naturally ripened, delivered overnight.",
+      },
       { name: "author", content: "Mangoé" },
       { property: "og:title", content: "Mangoé — Premium mangoes, delivered fresh" },
-      { property: "og:description", content: "India's finest hand-picked mangoes, delivered overnight." },
+      {
+        property: "og:description",
+        content: "India's finest hand-picked mangoes, delivered overnight.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
@@ -87,6 +94,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
+      },
+      {
+        rel: "manifest",
+        href: "/manifest.json",
       },
     ],
   }),

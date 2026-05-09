@@ -19,7 +19,11 @@ type ShopCtx = {
 const Ctx = createContext<ShopCtx | null>(null);
 
 const safeParse = <T,>(v: string | null, fallback: T): T => {
-  try { return v ? (JSON.parse(v) as T) : fallback; } catch { return fallback; }
+  try {
+    return v ? (JSON.parse(v) as T) : fallback;
+  } catch {
+    return fallback;
+  }
 };
 
 export function ShopProvider({ children }: { children: ReactNode }) {
@@ -34,8 +38,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     setHydrated(true);
   }, []);
 
-  useEffect(() => { if (hydrated) localStorage.setItem("mg_cart", JSON.stringify(cart)); }, [cart, hydrated]);
-  useEffect(() => { if (hydrated) localStorage.setItem("mg_wish", JSON.stringify(wishlist)); }, [wishlist, hydrated]);
+  useEffect(() => {
+    if (hydrated) localStorage.setItem("mg_cart", JSON.stringify(cart));
+  }, [cart, hydrated]);
+  useEffect(() => {
+    if (hydrated) localStorage.setItem("mg_wish", JSON.stringify(wishlist));
+  }, [wishlist, hydrated]);
 
   const addToCart = (id: string, qty = 1) =>
     setCart((c) => {
@@ -44,7 +52,9 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     });
   const removeFromCart = (id: string) => setCart((c) => c.filter((i) => i.id !== id));
   const updateQty = (id: string, qty: number) =>
-    setCart((c) => (qty <= 0 ? c.filter((i) => i.id !== id) : c.map((i) => (i.id === id ? { ...i, qty } : i))));
+    setCart((c) =>
+      qty <= 0 ? c.filter((i) => i.id !== id) : c.map((i) => (i.id === id ? { ...i, qty } : i)),
+    );
   const toggleWishlist = (id: string) =>
     setWishlist((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id]));
   const clearCart = () => setCart([]);
@@ -56,7 +66,20 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const cartTotal = cartDetailed.reduce((s, i) => s + i.mango.price * i.qty, 0);
 
   return (
-    <Ctx.Provider value={{ cart, wishlist, addToCart, removeFromCart, updateQty, toggleWishlist, cartCount, cartTotal, cartDetailed, clearCart }}>
+    <Ctx.Provider
+      value={{
+        cart,
+        wishlist,
+        addToCart,
+        removeFromCart,
+        updateQty,
+        toggleWishlist,
+        cartCount,
+        cartTotal,
+        cartDetailed,
+        clearCart,
+      }}
+    >
       {children}
     </Ctx.Provider>
   );

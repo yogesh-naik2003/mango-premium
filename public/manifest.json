@@ -1,0 +1,16 @@
+{
+  "name": "Mangoe",
+  "short_name": "Mangoe",
+  "description": "Premium mangoes delivered fresh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f7c948",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

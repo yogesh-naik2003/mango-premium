@@ -7,6 +7,10 @@ import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/categories")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    q: typeof search.q === "string" ? search.q : "",
+    category: typeof search.category === "string" ? search.category : "all",
+  }),
   head: () => ({
     meta: [
       { title: "Browse mangoes — Mangoé" },
@@ -17,12 +21,16 @@ export const Route = createFileRoute("/categories")({
 });
 
 function Browse() {
-  const [active, setActive] = useState<string>("all");
-  const [q, setQ] = useState("");
+  const search = Route.useSearch();
+  const [active, setActive] = useState<string>(search.category);
+  const [q, setQ] = useState(search.q);
 
   const filtered = mangoes.filter((m) => {
     const cat = active === "all" || m.category === active;
-    const matches = !q || m.name.toLowerCase().includes(q.toLowerCase()) || m.origin.toLowerCase().includes(q.toLowerCase());
+    const matches =
+      !q ||
+      m.name.toLowerCase().includes(q.toLowerCase()) ||
+      m.origin.toLowerCase().includes(q.toLowerCase());
     return cat && matches;
   });
 
@@ -58,10 +66,14 @@ function Browse() {
       </header>
 
       <section className="grid grid-cols-2 gap-3 px-4 pt-4">
-        {filtered.map((m) => <MangoCard key={m.id} mango={m} />)}
+        {filtered.map((m) => (
+          <MangoCard key={m.id} mango={m} />
+        ))}
       </section>
       {filtered.length === 0 && (
-        <p className="py-16 text-center text-sm text-muted-foreground">No mangoes match your search.</p>
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          No mangoes match your search.
+        </p>
       )}
     </AppShell>
   );

@@ -39,7 +39,8 @@ export const mangoes: Mango[] = [
     name: "Ratnagiri Alphonso",
     origin: "Ratnagiri, Maharashtra",
     tagline: "King of Mangoes",
-    description: "Hand-picked from the Konkan coast, our GI-tagged Ratnagiri Alphonso has a saffron-orange flesh, buttery texture, and an unmistakable floral aroma. Naturally ripened with hay, never with chemicals.",
+    description:
+      "Hand-picked from the Konkan coast, our GI-tagged Ratnagiri Alphonso has a saffron-orange flesh, buttery texture, and an unmistakable floral aroma. Naturally ripened with hay, never with chemicals.",
     price: 899,
     mrp: 1299,
     unit: "1 dozen (1.8–2 kg)",
@@ -56,7 +57,8 @@ export const mangoes: Mango[] = [
     name: "Gir Kesar",
     origin: "Junagadh, Gujarat",
     tagline: "Saffron of Mangoes",
-    description: "Grown in the foothills of Gir, the Kesar is famed for its bright orange pulp and a sweetness that lingers. Perfect for shakes, ice creams or eating chilled.",
+    description:
+      "Grown in the foothills of Gir, the Kesar is famed for its bright orange pulp and a sweetness that lingers. Perfect for shakes, ice creams or eating chilled.",
     price: 649,
     mrp: 899,
     unit: "1 dozen (2 kg)",
@@ -73,7 +75,8 @@ export const mangoes: Mango[] = [
     name: "Malihabad Dasheri",
     origin: "Lucknow, UP",
     tagline: "Honey-sweet classic",
-    description: "Slender and fiberless with a honey-like sweetness. The Dasheri is North India's most-loved table mango.",
+    description:
+      "Slender and fiberless with a honey-like sweetness. The Dasheri is North India's most-loved table mango.",
     price: 449,
     mrp: 599,
     unit: "3 kg",
@@ -89,7 +92,8 @@ export const mangoes: Mango[] = [
     name: "Banarasi Langra",
     origin: "Varanasi, UP",
     tagline: "Tangy & aromatic",
-    description: "Distinctively green even when ripe, the Langra has a tangy-sweet pulp and an intoxicating fragrance.",
+    description:
+      "Distinctively green even when ripe, the Langra has a tangy-sweet pulp and an intoxicating fragrance.",
     price: 499,
     mrp: 699,
     unit: "3 kg",
@@ -105,7 +109,8 @@ export const mangoes: Mango[] = [
     name: "Banganapalli",
     origin: "Andhra Pradesh",
     tagline: "The Andhra giant",
-    description: "A large, oblong mango with thin skin and sparse fiber. Sweet, juicy, and refreshing — a South Indian summer staple.",
+    description:
+      "A large, oblong mango with thin skin and sparse fiber. Sweet, juicy, and refreshing — a South Indian summer staple.",
     price: 399,
     mrp: 549,
     unit: "3 kg",
@@ -121,7 +126,8 @@ export const mangoes: Mango[] = [
     name: "Royal Mango Gift Box",
     origin: "Curated Selection",
     tagline: "Five varieties, one box",
-    description: "A handcrafted wooden crate with our five finest cultivars — Alphonso, Kesar, Dasheri, Langra and Banganapalli. Includes a personalised note card.",
+    description:
+      "A handcrafted wooden crate with our five finest cultivars — Alphonso, Kesar, Dasheri, Langra and Banganapalli. Includes a personalised note card.",
     price: 1899,
     mrp: 2499,
     unit: "5 kg curated box",
